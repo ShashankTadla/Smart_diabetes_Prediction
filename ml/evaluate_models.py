@@ -2,6 +2,7 @@
 """Compare diabetes prediction models using reliable evaluation metrics."""
 
 from pathlib import Path
+from sklearn.calibration import calibration_curve
 
 import matplotlib
 matplotlib.use("Agg")
@@ -20,6 +21,8 @@ from sklearn.metrics import (
     accuracy_score,
     balanced_accuracy_score,
     precision_score,
+    brier_score_loss,
+    log_loss,
     recall_score,
     f1_score,
     roc_auc_score,
@@ -160,6 +163,8 @@ for name, classifier in models.items():
         "Balanced Accuracy": balanced_accuracy_score(
             y_test, predictions
         ),
+        "Brier Score": brier_score_loss(y_test, probabilities),
+        "Log Loss": log_loss(y_test, probabilities),
         "Precision Class 1": precision_score(
             y_test, predictions, zero_division=0
         ),
@@ -244,6 +249,50 @@ plt.savefig(
     REPORTS / "model_comparison_chart.png",
     dpi=150
 )
+plt.close()
+
+plt.savefig(
+    REPORTS / f"{filename}_confusion_matrix.png",
+    dpi=150
+)
+plt.close()
+
+
+# Calibration Curve
+prob_true, prob_pred = calibration_curve(
+    y_test,
+    probabilities,
+    n_bins=10,
+    strategy="quantile"
+)
+
+plt.figure(figsize=(7, 6))
+
+plt.plot(
+    prob_pred,
+    prob_true,
+    marker="o",
+    label=name
+)
+
+plt.plot(
+    [0, 1],
+    [0, 1],
+    linestyle="--",
+    label="Perfect calibration"
+)
+
+plt.xlabel("Mean predicted probability")
+plt.ylabel("Fraction of positive cases")
+plt.title(f"{name} - Calibration Curve")
+plt.legend()
+plt.tight_layout()
+
+plt.savefig(
+    REPORTS / f"{filename}_calibration.png",
+    dpi=150
+)
+
 plt.close()
 
 print("\nReports saved in the 'reports' folder.")

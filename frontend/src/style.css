@@ -1,0 +1,504 @@
+/* =========================================
+   GLOBAL LAYOUT
+========================================= */
+
+.container {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+    padding: 40px 0 60px;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.page-header {
+    margin-bottom: 32px;
+    padding: 10px 0 25px;
+    text-align: left;
+}
+
+.page-header h1 {
+    color: #173b3a;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 750;
+    letter-spacing: -1.2px;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    color: #718187;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+/* =========================================
+   COMMON SECTION CARD
+========================================= */
+
+.form-section,
+.result-card,
+.explanation-section,
+.lifestyle-section,
+.tips-section,
+.simulator-section,
+.patient-summary {
+    background: #ffffff;
+    padding: 28px;
+    margin-bottom: 24px;
+    border: 1px solid #e7eeee;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(27, 57, 58, 0.035);
+}
+
+.form-section h2,
+.explanation-section h2,
+.lifestyle-section h2,
+.tips-section h2,
+.simulator-section h2,
+.patient-summary h2 {
+    color: #203b3b;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 22px;
+    letter-spacing: -0.3px;
+}
+
+/* =========================================
+   PATIENT INFORMATION FORM
+========================================= */
+
+.form-grid,
+.simulator-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.form-group label {
+    color: #45595d;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 13px;
+    border: 1px solid #dce5e5;
+    border-radius: 9px;
+    background: #fbfdfd;
+    color: #263b40;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #23877c;
+    box-shadow: 0 0 0 3px rgba(35, 135, 124, 0.10);
+    background: #ffffff;
+}
+
+.form-group input:hover,
+.form-group select:hover {
+    border-color: #a9c6c2;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+form>button {
+    margin-top: 26px;
+}
+
+button {
+    min-height: 46px;
+    padding: 12px 23px;
+    border: none;
+    border-radius: 9px;
+    background: #197c72;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 650;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background: #12665e;
+    transform: translateY(-1px);
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(25, 124, 114, 0.25);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.error-message {
+    margin: 18px 0;
+    padding: 13px 16px;
+    border: 1px solid #f0caca;
+    border-radius: 9px;
+    background: #fff4f3;
+    color: #b53c36;
+    font-size: 14px;
+    text-align: left;
+}
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* =========================================
+   PREDICTION RESULT
+========================================= */
+
+.result-card {
+    text-align: center;
+    border-top: 3px solid #197c72;
+    padding: 32px;
+}
+
+.result-card h2 {
+    color: #203b3b;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.result-card h3 {
+    color: #197c72;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 18px 0 8px;
+}
+
+.probability-value {
+    color: #197c72;
+    font-size: clamp(42px, 6vw, 54px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin: 12px 0;
+}
+
+.probability-track {
+    width: 100%;
+    max-width: 550px;
+    height: 10px;
+    margin: 18px auto;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e8efee;
+}
+
+.probability-fill {
+    height: 100%;
+    background: #197c72;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.result-card p {
+    color: #718187;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   SHAP EXPLANATION
+========================================= */
+
+.explanation-section>p,
+.simulator-section>p {
+    color: #718187;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.explanation-section>div {
+    margin-top: 18px !important;
+}
+
+.recharts-text {
+    fill: #617477;
+    font-size: 12px;
+}
+
+.recharts-cartesian-grid line {
+    stroke: #e9eeee;
+}
+
+/* =========================================
+   LIFESTYLE GUIDE
+========================================= */
+
+.guide-card {
+    margin-top: 16px;
+    padding: 20px;
+    background: #f8fbfa;
+    border: 1px solid #e7eeee;
+    border-left: 3px solid #197c72;
+    border-radius: 10px;
+}
+
+.guide-card h3 {
+    color: #245b54;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.guide-card p {
+    color: #627579;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.guide-card ul,
+.tips-section ul {
+    padding-left: 21px;
+}
+
+.guide-card li,
+.tips-section li {
+    color: #53686d;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 5px;
+}
+
+/* =========================================
+   ADDITIONAL HEALTH TIPS
+========================================= */
+
+.tips-section li::marker,
+.guide-card li::marker {
+    color: #197c72;
+}
+
+/* =========================================
+   WHAT-IF SIMULATOR
+========================================= */
+
+.simulator-section {
+    border-top: 3px solid #197c72;
+}
+
+.simulator-section h2 {
+    margin-bottom: 10px;
+}
+
+.simulator-section>p {
+    margin-bottom: 22px;
+}
+
+.simulation-result {
+    margin-top: 26px;
+    padding: 22px;
+    background: #f1f8f6;
+    border: 1px solid #dcece7;
+    border-radius: 12px;
+}
+
+.simulation-result h3 {
+    color: #245b54;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.simulation-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.simulation-comparison div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #e4edeb;
+    border-radius: 10px;
+}
+
+.simulation-comparison span {
+    color: #718187;
+    font-size: 13px;
+}
+
+.simulation-comparison strong {
+    color: #197c72;
+    font-size: 26px;
+    font-weight: 750;
+}
+
+.simulation-result>p {
+    margin-top: 16px;
+    color: #435d5b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.simulation-result small {
+    display: block;
+    margin-top: 12px;
+    color: #718187;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   PATIENT SUMMARY
+========================================= */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 15px;
+    background: #f8fbfa;
+    border: 1px solid #e8eeee;
+    border-radius: 9px;
+    text-align: left;
+}
+
+.summary-item span {
+    color: #718187;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.summary-item strong {
+    color: #304b4c;
+    font-size: 15px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   MEDICAL DISCLAIMER
+========================================= */
+
+.medical-disclaimer {
+    padding: 18px 20px;
+    margin: 0 0 20px;
+    background: #eef4f4;
+    border-radius: 10px;
+    color: #607477;
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+    .container {
+        width: 94%;
+        padding: 25px 0 40px;
+    }
+
+    .page-header {
+        margin-bottom: 22px;
+    }
+
+    .form-section,
+    .result-card,
+    .explanation-section,
+    .lifestyle-section,
+    .tips-section,
+    .simulator-section,
+    .patient-summary {
+        padding: 21px;
+        margin-bottom: 18px;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-grid,
+    .simulator-grid {
+        gap: 17px;
+    }
+}
+
+@media (max-width: 520px) {
+    .container {
+        width: 92%;
+        padding-top: 20px;
+    }
+
+    .page-header h1 {
+        font-size: 27px;
+    }
+
+    .page-header p {
+        font-size: 14px;
+    }
+
+    .form-grid,
+    .simulator-grid,
+    .simulation-comparison,
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-section,
+    .result-card,
+    .explanation-section,
+    .lifestyle-section,
+    .tips-section,
+    .simulator-section,
+    .patient-summary {
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    .form-section h2,
+    .explanation-section h2,
+    .lifestyle-section h2,
+    .tips-section h2,
+    .simulator-section h2,
+    .patient-summary h2 {
+        font-size: 18px;
+    }
+
+    form>button {
+        width: 100%;
+    }
+
+    .probability-value {
+        font-size: 42px;
+    }
+}

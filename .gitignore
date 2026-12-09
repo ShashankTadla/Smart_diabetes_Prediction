@@ -26,3 +26,13 @@ Thumbs.db
 # Local database
 *.db
 *.sqlite3
+
+# Node.js dependencies
+node_modules/
+
+# Frontend build output
+dist/
+build/
+
+# Coverage reports
+coverage/
